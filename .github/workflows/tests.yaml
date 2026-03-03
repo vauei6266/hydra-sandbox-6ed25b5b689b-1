@@ -20,7 +20,7 @@ concurrency:
 jobs:
   tests-unit:
     name: Unit Tests
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       CI: "true"
@@ -40,7 +40,7 @@ jobs:
         run: nix build -L .#hopr-test
   tests-unit-nightly:
     name: Unit Tests Nightly
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     if: github.event.pull_request.draft == false
     env:
@@ -68,7 +68,7 @@ jobs:
         run: |
           nix build -L .#hopr-test-nightly
   tests-smart-contracts:
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     name: Smart Contracts
     timeout-minutes: 60
     if: github.event.pull_request.draft == false
